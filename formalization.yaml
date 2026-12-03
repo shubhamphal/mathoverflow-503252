@@ -1,0 +1,151 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Non-Expansion and Sharp Equatorial Cut Asymptotics for Random Gaussian Halfspace Polytopes (MathOverflow 503252)"
+  description: >-
+    Unconditional, self-contained Lean 4 negative resolution of MathOverflow
+    question 503252 (Brayden, October 29, 2025) and complete expansion phase
+    diagram for the 1-skeleton graph G(P(X)) of the random Gaussian halfspace
+    polyhedron P(X) = {x in R^n : x . X_i <= 1 for all i < N} with X_i i.i.d.
+    standard Gaussian N(0, I_n), accompanied by paper/mathoverflow_503252.tex.
+    Establishes (1) the universal non-asymptotic spherical-shell obstruction
+    (log N >= 400 n, probability >= 1 - 3 (log N)^(-1/8)) yielding high-
+    probability failure of outer-vertex, open-neighborhood, and edge expansion
+    in every fixed dimension n >= 2 as N -> infinity and along jointly growing
+    high-dimensional superlinear regimes n_k -> infinity, N_k / n_k -> infinity,
+    (2) the exact non-asymptotic expected vertex integral and integration-by-
+    parts equatorial recurrence, (3) the sharp universal 1 / sqrt(pi) limit for
+    the rescaled annealed equatorial cut ratio across all N / n -> infinity
+    (including polynomial and N = n log n regimes), uniform 1/m-wedge collapse,
+    and 3 / n linear-regime normalized conductance (N >= 12 n), and (4) the
+    exact Wendel boundedness law and conditional K_{n+1} expansion at N = n + 1.
+  authors:
+    - "Shubham Milind Phal"
+    - "Gemini (Google DeepMind)"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Shubham Milind Phal"
+
+classification:
+  arxiv: ["math.PR", "math.MG", "math.CO"]
+  msc2020: ["52A22", "05C48", "52B05", "05C80", "60D05"]
+
+sources:
+  - title: "Non-Expansion and Sharp Equatorial Cut Asymptotics for Random Gaussian Halfspace Polytopes"
+    authors:
+      - "Shubham Milind Phal"
+      - "Gemini (Google DeepMind)"
+    type: "original-proof"
+    location: "paper/mathoverflow_503252.tex"
+    relationship: "other"
+    note: "Complete, self-contained negative resolution of MathOverflow question 503252 together with the non-asymptotic spherical-shell obstruction, exact Householder-cofactor expected vertex count, sharp universal 1 / sqrt(pi) equatorial cut limit across all N / n -> infinity, small-set angular-wedge and linear-regime conductance bounds, and exact Wendel/simplex threshold, accompanied by paper/mathoverflow_503252.tex and paper/mathoverflow_503252.pdf."
+    license: "Apache-2.0"
+    author_endorsement: "participated"
+  - title: "Are random polytopes expanders?"
+    contributors:
+      - name: "Brayden"
+        role: "problem-proposer"
+    id: "https://mathoverflow.net/questions/503252"
+    type: "web post"
+    location: "https://mathoverflow.net/questions/503252"
+    relationship: "background"
+    note: "Original MathOverflow question 503252 posed by Brayden (https://mathoverflow.net/users/522078/brayden) on October 29, 2025, asking whether the 1-skeleton vertex-edge graph of the intersection P of N independent standard Gaussian halfspaces x . X_i <= 1 in R^n is an expander."
+    license: "CC-BY-SA-4.0"
+    author_endorsement: "not-contacted"
+
+environment:
+  language: "lean4"
+  language_version: "leanprover/lean4:v4.35.0-rc2"
+  build_command: "lake build"
+  dependencies:
+    - name: "mathlib"
+      url: "https://github.com/leanprover-community/mathlib4"
+      version: "v4.35.0-rc2"
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Gemini"]
+      framework: "Google DeepMind multi-agent proving harness"
+      tool_setup: "Gemini multi-agent system developing and formalizing the geodesic ball-packing inequality, general-position polyhedral 1-skeleton and equatorial-slice theory, Laurent-Massart spherical-shell concentration, Householder-cofactor Gaussian vertex expectation, two-sided Laplace equatorial and angular-wedge asymptotics, and Wendel/simplex threshold in Mathoverflow503252.lean, and executing independent referee and comparator verification and companion AMS LaTeX paper authoring."
+      cost:
+        wall_time: "approximately 3 hours end-to-end"
+        spend_usd: "not tracked"
+        hardware: "cloud compute"
+      prompting_notes: "Problem sourced from MathOverflow question 503252 (Brayden, 2025); formalized in a single 8,698-line module over 5 selective non-deprecated Mathlib imports without sorry, custom axioms, computational reflection, or heartbeat overrides."
+  spend_usd: "not tracked"
+  notes: "Human author directed problem selection, prior-art verification, and submission review; Gemini agents discovered and formalized the proof in Mathoverflow503252.lean and authored paper/mathoverflow_503252.tex."
+
+fidelity:
+  divergences: "none known"
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Shubham Milind Phal"
+  notes: "Verified via the Lean 4 kernel and official comparator against a 244-line pure-Mathlib Challenge.lean across all twelve exported theorems (zero sorry, zero computational reflection, zero heartbeat overrides, strictly standard axioms propext, Classical.choice, Quot.sound), verbatim statement-fidelity and non-vacuity audit against MathOverflow question 503252, independent high-precision quadrature verification of all 78 numerical entries in Tables 2 and 3, and programmatic declaration and line-number alignment check against paper/mathoverflow_503252.tex."
+
+alignment:
+  namespace: "Mathoverflow503252"
+  statements:
+    - source: "Theorem 1.1(a) (paper/mathoverflow_503252.tex); universal non-asymptotic spherical-shell obstruction"
+      lean: "Mathoverflow503252.shell_nonexpander_prob_bound"
+      module: "Mathoverflow503252"
+      status: "proved"
+      note: "Proves for n >= 2 and log N >= 400 n that with probability >= 1 - 3 / (log N)^(1/8), P(X) is compact with connected n-regular 1-skeleton, diameter >= (1/5) (log N / n)^(1/4), |V| <= (40 log N)^n, and fails outer-vertex, open-neighborhood, and edge expansion."
+    - source: "Theorem 1.1(b) (paper/mathoverflow_503252.tex); fixed-dimension high-probability failure of all three expansion notions"
+      lean: "Mathoverflow503252.fixed_dim_nonexpander_tendsto"
+      module: "Mathoverflow503252"
+      status: "proved"
+      note: "Proves for every fixed n >= 2, eps in (0, 1/2], and c > 0 that the probability of simultaneous failure of (eps, c)-vertex, (eps, 1+c)-open-neighborhood, and (eps, c)-edge expansion tends to 1 as N -> infinity."
+    - source: "Theorem 1.1(c) (paper/mathoverflow_503252.tex); joint high-dimensional high-probability failure of vertex and open-neighborhood expansion"
+      lean: "Mathoverflow503252.joint_high_dim_nonexpander_tendsto"
+      module: "Mathoverflow503252"
+      status: "proved"
+      note: "Proves high-probability non-expansion (probability tending to 1) along every sequence n_k -> infinity with log N_k >= 400 n_k eventually and n_k^(5/4) log(40 log N_k) / (log N_k)^(1/4) -> 0."
+    - source: "Theorem 1.1(d) (paper/mathoverflow_503252.tex); negative resolution of MathOverflow question 503252 (Brayden, 2025)"
+      lean: "Mathoverflow503252.mathoverflow_503252"
+      module: "Mathoverflow503252"
+      status: "proved"
+      note: "Disproves existence of uniform constants eps in (0, 1/2] and c > 0 making P(X) an (eps, c)-vertex expander with probability >= 1/2 infinitely often along every high-dimensional superlinear sequence n_k -> infinity, N_k / n_k -> infinity."
+    - source: "Theorem 1.2 (paper/mathoverflow_503252.tex); exact non-asymptotic expected vertex count"
+      lean: "Mathoverflow503252.expected_vertex_count_eq"
+      module: "Mathoverflow503252"
+      status: "proved"
+      note: "Proves E[|V(P(X))|] = C(N, n) sqrt(2 n / pi) integral_0^infty exp(-n h^2 / 2) Phi(h)^(N - n) dh for all 1 <= n <= N."
+    - source: "Theorem 1.2 (paper/mathoverflow_503252.tex); equatorial half-space vertex symmetry"
+      lean: "Mathoverflow503252.equatorial_neg_count_eq"
+      module: "Mathoverflow503252"
+      status: "proved"
+      note: "Proves E[|S_-(X)|] = (1 / 2) E[|V(P(X))|] for all n >= 1 and N >= 0."
+    - source: "Theorem 1.3(a) (paper/mathoverflow_503252.tex); exact integration-by-parts equatorial vertex recurrence"
+      lean: "Mathoverflow503252.equatorial_vertex_recurrence"
+      module: "Mathoverflow503252"
+      status: "proved"
+      note: "Expresses E[|V(P(X))|] for 2 <= n <= N in terms of the first moment J_1(n - 1, N - n + 1) and the boundary term 2^(-(N - n + 1))."
+    - source: "Theorem 1.3(b) (paper/mathoverflow_503252.tex); sharp universal 1 / sqrt(pi) equatorial cut limit across all N / n -> infinity"
+      lean: "Mathoverflow503252.equatorial_cut_ratio_tendsto"
+      module: "Mathoverflow503252"
+      status: "proved"
+      note: "Proves sqrt(((n - 1) / n) log(N / n)) * E[|partial_E S_-|] / E[|S_-|] -> 1 / sqrt(pi) uniformly over all n >= 2 as N / n -> infinity."
+    - source: "Theorem 1.3(c) (paper/mathoverflow_503252.tex); uniform 1/m-fraction planar angular-wedge boundary collapse"
+      lean: "Mathoverflow503252.wedge_cut_ratio_bound"
+      module: "Mathoverflow503252"
+      status: "proved"
+      note: "Proves E[|S_m|] = (1 / m) E[|V|] > 0 and both annealed outer-vertex and edge boundary ratios of S_m are at most 2 m / sqrt(((n - 1) / n) log(N / n)) for all n >= 2, m >= 3, and N >= K n."
+    - source: "Theorem 1.3(d) (paper/mathoverflow_503252.tex); linear-regime 3 / n normalized equatorial conductance bound"
+      lean: "Mathoverflow503252.linear_regime_conductance_bound"
+      module: "Mathoverflow503252"
+      status: "proved"
+      note: "Proves E[|partial_E S_-|] / (n E[|S_-|]) <= 3 / n for all n >= 2 and N >= 12 n."
+    - source: "Theorem 1.4(a) (paper/mathoverflow_503252.tex); exact Wendel boundedness probability"
+      lean: "Mathoverflow503252.prob_bounded_eq_wendel"
+      module: "Mathoverflow503252"
+      status: "proved"
+      note: "Proves P(P(X) is bounded) = 1 - 2^(-(N - 1)) sum_{k < n} C(N - 1, k) for all n, N >= 1."
+    - source: "Theorem 1.4(b) (paper/mathoverflow_503252.tex); conditional minimal-facet simplex expansion at N = n + 1"
+      lean: "Mathoverflow503252.simplex_conditional_expander"
+      module: "Mathoverflow503252"
+      status: "proved"
+      note: "Proves P(P(X) is bounded) = 2^(-n) at N = n + 1 (n >= 2), and a.s. given boundedness, G(P(X)) is the complete graph K_{n+1} with optimal (eps, (1 - eps)/eps)-vertex and (eps, (1 - eps)(n + 1))-edge expansion."

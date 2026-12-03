@@ -1,0 +1,24 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Mathoverflow503252.shell_nonexpander_prob_bound",
+    "Mathoverflow503252.fixed_dim_nonexpander_tendsto",
+    "Mathoverflow503252.joint_high_dim_nonexpander_tendsto",
+    "Mathoverflow503252.mathoverflow_503252",
+    "Mathoverflow503252.expected_vertex_count_eq",
+    "Mathoverflow503252.equatorial_neg_count_eq",
+    "Mathoverflow503252.equatorial_vertex_recurrence",
+    "Mathoverflow503252.equatorial_cut_ratio_tendsto",
+    "Mathoverflow503252.wedge_cut_ratio_bound",
+    "Mathoverflow503252.linear_regime_conductance_bound",
+    "Mathoverflow503252.prob_bounded_eq_wendel",
+    "Mathoverflow503252.simplex_conditional_expander"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true
+}
